@@ -1,0 +1,119 @@
+/* 좌표는 SVG viewBox(320x380) 기준. --beat는 한 박자 길이. */
+.cat g,
+.cat path,
+.cat ellipse {
+  transform-box: view-box;
+}
+
+.cat-shadow {
+  fill: #17454b;
+  transform-origin: 160px 352px;
+}
+.cat-whole {
+  transform-origin: 160px 345px;
+}
+.cat-head {
+  transform-origin: 160px 185px;
+  animation: head-bob var(--beat) ease-in-out infinite alternate;
+}
+.cat-tail {
+  transform-origin: 212px 312px;
+  animation: tail-wag var(--beat) ease-in-out infinite alternate;
+}
+.cat-arm-left {
+  transform-origin: 112px 224px;
+  animation: arm-left var(--beat) ease-in-out infinite alternate;
+}
+.cat-arm-right {
+  transform-origin: 208px 224px;
+  animation: arm-right var(--beat) ease-in-out infinite alternate;
+}
+.cat-eyes {
+  transform-origin: 160px 126px;
+  animation: blink 4s linear infinite;
+}
+
+.dance-sway .cat-whole {
+  animation: sway calc(var(--beat) * 2) ease-in-out infinite;
+}
+.dance-jump .cat-whole {
+  animation: jump var(--beat) ease-in-out infinite;
+}
+.dance-jump .cat-shadow {
+  animation: shadow-jump var(--beat) ease-in-out infinite;
+}
+.dance-spin .cat-whole {
+  transform-origin: 160px 200px;
+  animation: spin calc(var(--beat) * 2.5) ease-in-out infinite;
+}
+.dance-pulse .cat-whole {
+  animation: pulse calc(var(--beat) * 2) ease-in-out infinite;
+}
+.dance-mix .cat-whole {
+  transform-origin: 160px 200px;
+  animation: mix calc(var(--beat) * 8) ease-in-out infinite;
+}
+
+.is-paused .cat * {
+  animation-play-state: paused;
+}
+
+@keyframes head-bob {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+@keyframes tail-wag {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(14deg); }
+}
+@keyframes arm-left {
+  from { transform: rotate(-20deg); }
+  to { transform: rotate(38deg); }
+}
+@keyframes arm-right {
+  from { transform: rotate(-38deg); }
+  to { transform: rotate(20deg); }
+}
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+@keyframes sway {
+  0%, 100% { transform: translateX(-20px) rotate(-7deg); }
+  50% { transform: translateX(20px) rotate(7deg); }
+}
+@keyframes jump {
+  0%, 100% { transform: scale(1.06, 0.92); }
+  25% { transform: translateY(-24px) scale(0.97, 1.04); }
+  50% { transform: translateY(-42px); }
+  75% { transform: translateY(-24px) scale(0.98, 1.02); }
+}
+@keyframes shadow-jump {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.65); }
+}
+@keyframes spin {
+  0% { transform: rotate(0); }
+  50% { transform: rotate(180deg) scale(0.8); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(0.82); }
+  50% { transform: scale(1.06); }
+}
+/* 흔들기, 점프, 회전, 크기 변화를 차례로 이어 붙인 춤 */
+@keyframes mix {
+  0%, 100% { transform: translate(0, 0) rotate(0) scale(1); }
+  8% { transform: translate(-20px, 0) rotate(-7deg) scale(1); }
+  18% { transform: translate(20px, 0) rotate(7deg) scale(1); }
+  26% { transform: translate(0, 0) rotate(0) scale(1); }
+  33% { transform: translate(0, -40px) rotate(0) scale(1); }
+  40% { transform: translate(0, 0) rotate(0) scale(1); }
+  47% { transform: translate(0, -40px) rotate(0) scale(1); }
+  54% { transform: translate(0, 0) rotate(0) scale(1); }
+  64% { transform: translate(0, 0) rotate(180deg) scale(0.8); }
+  74% { transform: translate(0, 0) rotate(360deg) scale(1); }
+  82% { transform: translate(0, 0) rotate(360deg) scale(0.82); }
+  91% { transform: translate(0, 0) rotate(360deg) scale(1.05); }
+  99.99% { transform: translate(0, 0) rotate(360deg) scale(1); }
+}
